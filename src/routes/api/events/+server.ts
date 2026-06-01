@@ -378,8 +378,9 @@ export const GET: RequestHandler = async (event) => {
 					const data = `data: ${JSON.stringify(event)}\n\n`;
 					controller.enqueue(encoder.encode(data));
 				} catch (e) {
-					// Client disconnected
+					// Client disconnected — unsubscribe to prevent leaked subscriber
 					isClosed = true;
+					unsubscribe();
 					logger.info('[EventBridge] Client disconnected');
 				}
 			});
